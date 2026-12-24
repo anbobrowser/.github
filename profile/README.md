@@ -28,6 +28,10 @@
 
 ## How `browser-env-check` Compares
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anbobrowser/browser-env-check/main/assets/vs-mainstream.png?v=1" alt="browser-env-check vs CreepJS, BrowserScan, Pixelscan, and Rebrowser" width="860" />
+</p>
+
 | Capability | CreepJS | BrowserScan | Pixelscan | Rebrowser Detector | **`browser-env-check`** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Egress vs. Timezone / Locale / `Date` Offset | Partial | Yes | Yes | No | **Yes** |
