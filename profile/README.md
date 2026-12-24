@@ -24,7 +24,21 @@
 
 | Project | Description | Quick Start |
 | :--- | :--- | :--- |
-| **[browser-env-check](https://github.com/anbobrowser/browser-env-check)** | Zero-dependency Node.js CLI &amp; stdio MCP server to audit egress vs. system timezone/locale alignment, inspect Chrome/Playwright CDP sessions (`navigator.webdriver`, Client Hints, `Intl`), and validate request headers. | `npx browser-env-check` |
+| **[browser-env-check](https://github.com/anbobrowser/browser-env-check)** | Zero-dependency Node.js CLI, local probe server &amp; stdio MCP server (`v0.2.0`) for 6-dimension environment audits: egress vs. timezone/locale/`Date` offset, real HTTP headers vs. JS Client Hints, Web Worker parity, `lieCount` API tampering, CDP `Runtime.enable` leaks, and WebRTC exposure. | `npx browser-env-check serve --open` |
+
+## How `browser-env-check` Compares
+
+| Capability | CreepJS | BrowserScan | Pixelscan | Rebrowser Detector | **`browser-env-check`** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Egress vs. Timezone / Locale / `Date` Offset | Partial | Yes | Yes | No | **Yes** |
+| Real HTTP Headers vs. JS + High-Entropy Client Hints | No | Yes | Partial | No | **Yes** (`serve` mode) |
+| Window vs. Dedicated Web Worker Parity | Yes | Partial | No | No | **Yes** |
+| `lieCount` (Descriptor / `toString` / Canvas Noise) | Yes | Partial | No | No | **Yes** |
+| CDP `Runtime.enable` &amp; Automation Globals | Partial | Partial | No | Yes | **Yes** |
+| WebRTC `host` / `srflx` Leak Check | Partial | Yes | Yes | No | **Yes** |
+| **CLI + CI Gate (`--min-score`, Exit Code `2`)** | No | No | No | No | **Yes** |
+| **Offline Flat HTML Report (`--html`)** | No | No | No | No | **Yes** |
+| **Zero-Dependency Local MCP Server (6 Tools)** | No | No | No | No | **Yes** |
 
 ## Focus Areas
 
